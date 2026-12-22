@@ -52,7 +52,7 @@ A zero-cost, zero-server micro web tool: everything is client-side JavaScript (n
 ## Files
 
 ```
-index.html                  single page (inline CSS, local fonts, semantic landmarks; loads app.js?v=1)
+index.html                  single page (inline CSS, local fonts, semantic landmarks; loads app.js?v=2)
 app.js                      all logic + EN/KO dictionary + sample data (no dependencies)
 assets/favicon.svg          brand mark (same as the hub)
 assets/og-image-1200x630.jpg  social preview (built by build_og.py)
@@ -68,6 +68,22 @@ screenshots/                desktop + mobile + print QA captures (local only)
 
 - `naengsu-wt-03-planner-v1` — language, theme, mode, week start, days, brush, tasks, cells, note, meeting (title, date, attendees, decisions, actions, notes)
 - Nothing is sent to a server. Clearing site data removes everything.
+
+## QA record (2026-12-22, KST)
+
+- **Deployed from:** `aniag8043-debug/weekly-timeblock` (public, standalone repo — the root hub repo `aniag8043-debug.github.io` was never touched; hub HEAD stayed `ae6977f58c`).
+  Commits: `3a55e4d197` seed (README via Contents API) → `4527d93f47` first publish → `274c51ce61` distinct Korean heading, 7-day print type size, roomier meeting sheet, `app.js?v=2` → this README QA commit.
+- **GitHub Pages:** status `built`, HTTPS enforced, source `main` / root; `http://` → 301 → `https://`; live page (96,811 B), `app.js?v=2`, OG image, favicon, covers, fonts and README all HTTP 200; hub 200. Repo topics 10, description/homepage set.
+- **Behaviour tested live (browser, 1920×945):** Fill example in KO/EN (18 focus h · 7 meeting h · 31 blocks) · Mon–Fri ↔ Mon–Sun (5 ↔ 7 day columns, range label) · themes Sage → Navy (accent + focus blocks recolour) · mode tab switch Block ↔ Meeting with per-mode controls, sheets, stats and help card · paint a block with the Meeting brush on a blank cell → stats 7 → 8 meeting h, 31 → 32 blocks, input focused → typed "테스트 회의" → saved · Erase brush on the cell → text cleared, stats back to 7 / 31 · priority checkbox 0/3 → 1/3 on the sheet · meeting fields (title, date, attendees, decisions, owner/due rows) update the sheet live · add/remove action rows (3 / 6 counter) · Copy summary → toast "요약을 클립보드에 복사했습니다." (Clipboard API; clipboard read-back is permission-blocked in this browser) · Reset → confirm dialog (KO copy) → sheet cleared, stats 0 → toast "시트를 비웠습니다." · localStorage state survived reload (lang, theme, mode, days, tasks, cells, note, meeting).
+- **Exports:** `Export JSON` → `2027-meeting-summary-2026-12-22.json` (4,002 B, full state) and block `2027-weekly-timeblock-2026-12-21.csv` (1,238 B, UTF-8 BOM, 7 day columns, `[Focus] …` cells, priorities + note) verified; meeting CSV (`2027-meeting-summary-2026-12-22.csv`, 636 B) verified (decisions 1–3, Action/owner/due, notes).
+- **Print / Save as PDF** (real `window.print()` → PDF in downloads): block KO 5-day sage, block EN 7-day navy, meeting KO sage, meeting EN — each exactly **1 page at 594.96 × 841.92 pt (A4 portrait)**; rendered previews inspected (`wt-print-*.png`).
+- **Layout checks:** no horizontal page overflow at 1920 or 390 px; on phones the timeblock grid scrolls inside `.tb-scroll` (390 px iframe wrapper, 375 px client width, scroll width 375); mobile top/builder/sheet/resources captures inspected. Mobile captures used a temporary 390 px same-origin iframe wrapper injected into the live page and then removed — no wrapper file was ever published.
+- **Link audit (DOM):** 43 links; 30 external `https://` (0 non-HTTPS); every external link except the YouTube channel carries `utm_source=webtool3&utm_medium=organic` (37 occurrences in the HTML); 28 `LAUNCH50` mentions. Etsy: 10 links, all `naengsustudio.etsy.com` (planner `4645923815`, 4K wallpaper `4646134358`, stickers `4646145510`, shop ×3) — live `www.` Etsy links 0. **The paid Korean Notion product page id fragment appears 0 times** in live HTML/JS/README (enforced by the publish script, which also blocks any `www.` Etsy link). 7 images, 2 scripts (JSON-LD + app.js), 0 third-party requests; ad slots `#ad-slot-top`, `#ad-slot-side`, `#ad-slot-inline` empty and hidden.
+- **Screenshots (`screenshots/`, local only):**
+  - Desktop: `wt-desktop-top-ko.png` · `wt-desktop-builder-ko-filled.png` · `wt-desktop-block-ko-filled.png` · `wt-desktop-block-7day-navy-ko.png` · `wt-desktop-block-7day-navy-en.png` · `wt-desktop-meet-ko-filled.png`
+  - Mobile (390×945): `wt-mobile-top-ko.png` · `wt-mobile-builder-ko.png` · `wt-mobile-sheet-ko.png` · `wt-mobile-resources-ko.png`
+  - Print: `wt-print-block-ko-5day.pdf/.png` · `wt-print-block-en-7day.pdf/.png` · `wt-print-meet-ko.pdf/.png` · `wt-print-meet-en.pdf/.png`
+  - OG: `assets/og-image-1200x630.jpg` (built by build_og.py; `read_file` inspected)
 
 ## Deploy
 
