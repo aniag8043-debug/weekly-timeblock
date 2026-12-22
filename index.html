@@ -591,18 +591,20 @@
     .tb-cell { height: 11.5mm; min-height: 0; border-radius: 1.4mm; border-width: .7pt; }
     .tb-strip { width: 1.4mm; }
     .tb-input { font-size: 7.3pt; line-height: 1.2; padding: 1mm 1.2mm; }
+    .tbgrid[data-days="7"] .tb-input { font-size: 6.5pt; }
 
     /* Meeting sheet on A4 */
-    .meet-title { font-size: 22pt; margin: 4.5mm 0 2mm; }
-    .meet-meta { font-size: 10pt; gap: 1mm 5mm; }
+    .meet-title { font-size: 25pt; margin: 6mm 0 2.5mm; }
+    .meet-meta { font-size: 10.5pt; gap: 1mm 5mm; }
     .meet-meta .mm-k { font-size: 8pt; }
-    .decision-item { padding: 2.8mm 0; gap: 2.8mm; }
-    .decision-num { width: 5.5mm; height: 5.5mm; font-size: 7.5pt; }
-    .decision-text { font-size: 11.5pt; line-height: 1.4; }
-    .act-table th { font-size: 7.5pt; padding: 0 2mm 1.2mm 0; border-bottom-width: 1pt; }
-    .act-table td { font-size: 10.5pt; padding: 2mm 2.5mm 2mm 0; border-bottom-width: .7pt; }
-    .act-table td.due { font-size: 9pt; }
-    .meet-notes { font-size: 10.5pt; line-height: 1.5; padding-bottom: 2mm; }
+    #sheetMeet .sheet-grid-block { margin-top: 6mm; }
+    .decision-item { padding: 4.2mm 0; gap: 3mm; }
+    .decision-num { width: 6mm; height: 6mm; font-size: 8pt; }
+    .decision-text { font-size: 12.5pt; line-height: 1.45; }
+    .act-table th { font-size: 8pt; padding: 0 2mm 1.6mm 0; border-bottom-width: 1pt; }
+    .act-table td { font-size: 11pt; padding: 3.4mm 3mm 3.4mm 0; border-bottom-width: .7pt; }
+    .act-table td.due { font-size: 9.5pt; }
+    .meet-notes { font-size: 11pt; line-height: 1.5; padding-bottom: 2mm; min-height: 26mm; }
   }
 </style>
 </head>
@@ -1249,6 +1251,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
