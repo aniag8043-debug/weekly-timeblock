@@ -1,0 +1,7 @@
+# robots.txt — Tool 03 Weekly Timeblock & Meeting 3-Line Summary (served at /weekly-timeblock/robots.txt)
+# Crawlers read the host-level file at https://aniag8043-debug.github.io/robots.txt for this host;
+# this copy documents the tool's own sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://aniag8043-debug.github.io/weekly-timeblock/sitemap.xml
